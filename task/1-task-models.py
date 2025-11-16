@@ -11,9 +11,11 @@ from task.app.main import run
 #  - 'gpt-4o'
 #  - 'claude-3-haiku-20240307'
 
+openai_client = OpenAIClient('gpt-4o')
+anthropic_ai_client = AnthropicAIClient('claude-3-haiku-20240307')
 
 run(
-
+    anthropic_ai_client,
     print_request=True, # Switch to False if you do not want to see the request in console
     print_only_content=False, # Switch to True if you want to see only content from response
 )

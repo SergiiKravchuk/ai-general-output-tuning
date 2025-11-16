@@ -10,10 +10,15 @@ from task.app.main import run
 #       Default: 0.0
 #  User massage: Explain the water cycle in simple terms for children
 
+openai_client = OpenAIClient('gpt-4o')
+anthropic_ai_client = AnthropicAIClient('claude-3-haiku-20240307')
 
 run(
     # TODO:
     #  Use `frequency_penalty` parameter with different range (-2.0 to 2.0). (doesn't work with anthropic)
+    client=openai_client,
+    frequency_penalty=-2.0,
+    n=2
 )
 
 # Pay attention that when we set for `gpt-4o` frequency_penalty as -2.0 - the request is running too long,
